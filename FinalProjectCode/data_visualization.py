@@ -23,6 +23,9 @@ df = pd.read_csv('diamonds_processed.csv')
 print(df.describe())
 print("\n", df.head())
 
+# A correlation heatmap helps show which features are more heavily
+# correlated to the price. In this case, carat, x, y, and z are 
+# highly correlated while table and depth aren't
 corr = df.select_dtypes("number").corr()  
 plt.figure(figsize=(9, 7))
 sns.heatmap(corr, annot=True, fmt=".2f", cmap="coolwarm", vmin=-1, vmax=1, square=True)
@@ -30,7 +33,8 @@ plt.title("Correlation Between Diamond Features")
 plt.tight_layout()
 plt.show()
 
-
+# 3D plot on 10% of the dataset to show the the distance between points
+# with table, depth, and the log price.
 sample_df = df.sample(frac=.1, random_state=42)
 fig = plt.figure()
 ax = fig.add_subplot(projection='3d')
